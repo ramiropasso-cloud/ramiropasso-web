@@ -290,8 +290,12 @@ const SV=[
  ['Automatizaciones','Menos tareas repetidas y menos cosas anotadas en papel.',['Consultas de la web directo a una planilla','Recordatorios de turnos','Avisos y seguimiento de clientes','Reportes de tu negocio','Conexión entre las herramientas que ya usás'],'Consultar por automatizaciones','automatizar tareas de mi negocio']
 ];
 document.getElementById('serv').innerHTML=SV.map((v,i)=>`<details${i?'':' open'}><summary><h3>${v[0]}</h3></summary><div class="in"><div><p>${v[1]}</p><a class="btn wa" data-m="Hola Ramiro, quiero consultarte por ${v[4]}." href="#contacto">${v[3]}</a></div><ul>${v[2].map(f=>`<li>${f}</li>`).join('')}</ul></div></details>`).join('');
+// En compu abre Gmail en otra pestaña; en celular, la app de correo
+const CEL=matchMedia('(hover:none) and (pointer:coarse)').matches;
 document.querySelectorAll('.wa').forEach(a=>{const m=a.dataset.m||'Hola Ramiro, vi tu web y quiero consultarte por una página para mi negocio.';
-  a.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Consulta desde la web de NORTE')+'&body='+encodeURIComponent(m+'\n\nMi nombre:\nMi negocio:\nMi teléfono o WhatsApp:\n')});
+  const as=encodeURIComponent('Consulta desde la web de NORTE'),tx=encodeURIComponent(m+'\n\nMi nombre:\nMi negocio:\nMi teléfono o WhatsApp:\n');
+  if(CEL)a.href='mailto:'+MAIL+'?subject='+as+'&body='+tx;
+  else{a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+as+'&body='+tx;a.target='_blank';a.rel='noopener'}});
 document.getElementById('dir').textContent=MAIL;
 const cp=document.getElementById('cp');cp.onclick=()=>navigator.clipboard.writeText(MAIL).then(()=>{cp.textContent='Copiado'},()=>{cp.textContent='Copialo a mano'});
 draw();
